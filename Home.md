@@ -11,9 +11,9 @@ Welcome to the torque-postgresql wiki!
 
 
 To install torque-postgresql you need to add the following to your Gemfile:
-´´´ruby
+'''ruby
 gem 'torque-postgresql', '~> 0.1'
-´´´
+'''
 
 Also, run:
 
