@@ -20,9 +20,12 @@ Also, run:
 $ bundle
 ```
 
-# Features
+# Usage
+These are the currently available resources:
 
 * [Config](https://github.com/crashtech/torque-postgresql/wiki/Configuring-Torque-PostgreSQL)
+* [Distinct On](https://github.com/crashtech/torque-postgresql/wiki/Distinct-On)
+* [Interval](https://github.com/crashtech/torque-postgresql/wiki/Interval)
 
 # How to Contribute
 
