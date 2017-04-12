@@ -1,5 +1,3 @@
-# Configuring Torque PostgreSQL
-
 Some resources may have extra configurations that can be set in your ```application.rb``` as following:
 ```ruby
 # application.rb
