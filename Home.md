@@ -22,10 +22,13 @@ $ bundle
 
 # Usage
 These are the currently available resources:
-
-* [Config](https://github.com/crashtech/torque-postgresql/wiki/Configuring-Torque-PostgreSQL)
-* [Distinct On](https://github.com/crashtech/torque-postgresql/wiki/Distinct-On)
+* [Configuring](https://github.com/crashtech/torque-postgresql/wiki/Configuring)
+## Data types
+* [Enum](https://github.com/crashtech/torque-postgresql/wiki/Enum)
 * [Interval](https://github.com/crashtech/torque-postgresql/wiki/Interval)
+## Querying
+* [Distinct On](https://github.com/crashtech/torque-postgresql/wiki/Distinct-On)
+* [Auxiliary Statements](https://github.com/crashtech/torque-postgresql/wiki/Auxiliary-Statements)
 
 # How to Contribute
 
