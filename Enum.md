@@ -33,3 +33,6 @@ add_enum_values :status, %i(baz qux), suffix: 'tst'       # With a specific suff
 # Deleting an enum by dropping the type it represents
 drop_type :status
 ```
+
+### Models
+
