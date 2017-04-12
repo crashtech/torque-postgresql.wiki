@@ -5,7 +5,7 @@
 * [TODO](https://github.com/crashtech/torque-postgresql/blob/master/TODO.md)
 
 # Description
-`torque-postgresql` is a plugin that works on top of Rails' pre-existing database features to enable easy access to existing postgresql resources, such as data structures and queries statements.
+`torque-postgresql` is a plugin that works on top of Rails' to enable easy access to existing PostgreSQL advanced resources, such as data types and queries statements.
 
 # Installation
 
