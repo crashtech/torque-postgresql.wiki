@@ -1,4 +1,4 @@
-Provides a way to write auxiliary statements for use in a larger query. It's reconfigured on the model, and then can be used during querying process. [PostgreSQL Docs](https://www.postgresql.org/docs/9.1/static/queries-with.html)
+Provides a way to write auxiliary statements for use in a larger query. It's reconfigured on the model, and then can be used during the querying process. [PostgreSQL Docs](https://www.postgresql.org/docs/9.6/static/queries-with.html)
 
 # How it works
 
