@@ -127,11 +127,11 @@ Default value:
   overlapping_date:      '%s_overlapping_date',
   not_overlapping_date:  '%s_not_overlapping_date',
   
-  current?:              'current_%s?'
-  current_on?:           'current_%s_on?'
+  current?:              'current_%s?',
+  current_on?:           'current_%s_on?',
   start:                 '%s_start',
   finish:                '%s_finish',
   real:                  'real_%s',
   real_start:            '%s_real_start',
-  real_finish:           '%s_real_finish'            }
+  real_finish:           '%s_real_finish',           }
 ```
