@@ -2,7 +2,7 @@ Some resources may have extra configurations that can be set in your `applicatio
 ```ruby
 # application.rb
 Torque::PostgreSQL.configure do |c|
-  c.enum.initializer = true
+  c.enum.base_method = :pg_enum
 end
 ```
 
