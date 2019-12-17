@@ -45,6 +45,9 @@ Default value: `:enum_set`
 <a name="enum.save_on_bang"></a>`enum.save_on_bang` Indicates if bang methods like 'disabled!' should update the record on database or not.  
 Default value: `true`
 
+<a name="enum.raise_conflicting"></a>`enum.raise_conflicting` Indicates if it should raise errors when a generated method would conflict with an existing one.
+Default value: `false`
+
 <a name="enum.namespace"></a>`enum.namespace` Specify the namespace of each enum-type of value, such as `::Enum::Roles`.  
 Default value: `::Enum`
 
