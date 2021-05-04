@@ -1,3 +1,5 @@
+> DEPRECATED: This was added in the wrong place, so in a future version it will be removed.
+
 Ruby `Range` extensions. In order to comply with new features related to date/time ranges, a couple of new methods/operations are now introduced on the original [`Range`](https://ruby-doc.org/core-2.5.1/Range.html) class.
 
 # Methods Provided
