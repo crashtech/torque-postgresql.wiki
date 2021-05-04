@@ -37,7 +37,7 @@ These are the currently available features:
 
 ## Core Extensions
 
-* [Range](https://github.com/crashtech/torque-postgresql/wiki/Range)
+* [~~Range~~](https://github.com/crashtech/torque-postgresql/wiki/Range) (DEPRECATED)
 
 ## Datatypes
 
