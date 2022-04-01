@@ -1,7 +1,5 @@
 * [Wiki](https://github.com/crashtech/torque-postgresql/wiki)
 * [Configuring](https://github.com/crashtech/torque-postgresql/wiki/Configuring)
-## Core Extensions
-* [~~Range~~](https://github.com/crashtech/torque-postgresql/wiki/Range) (DEPRECATED)
 ## Data types
 * [Enum](https://github.com/crashtech/torque-postgresql/wiki/Enum)
 * [Enum Set](https://github.com/crashtech/torque-postgresql/wiki/Enum-Set)
