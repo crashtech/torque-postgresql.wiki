@@ -1,4 +1,4 @@
-> I hope it's not only me that can take `start_time` and `finish_time` **ANYMORE!!!**
+> I hope it's not only me that can't take `start_time` and `finish_time` **ANYMORE!!!**
 
 Date or time ranges features. This provides extended and complex calculations over date and time ranges. In a few words, you can now store `start_time` and `finish_time` in the same column and relies on the methods provided here to fo your magic. [PostgreSQL Docs](https://www.postgresql.org/docs/9.6/functions-range.html)
 
