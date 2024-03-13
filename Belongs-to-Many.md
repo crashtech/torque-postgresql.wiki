@@ -42,7 +42,7 @@ Most of the options are just like the `has_many` association, but it also includ
 - `optional`: When set to **true**, the association will not have its presence validated. Default: `true`
 - `required`: When set to **true**, the association will also have its presence validated. Default: `false`
 - `dependent`: Controls what happens to the associated objects when their owner is destroyed. Default: `:nullify`
-- `primary_key`: The name of the array column used to store the association ids locally. Default: `:"#{name.singular}_ids"`
-- `foreign_key`: The name of the column that on the foreign table that connects to the array. Default: `:id`
+- `primary_key`: The name of the column on the foreign table that connects to the array. Default: `:id`
+- `foreign_key`: The name of the array column used to store the association ids locally. Default: `:"#{name.singular}_ids"`
 
 There are no additional or custom feature on top of those provided by a normal `has_many` association.
