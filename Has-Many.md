@@ -35,6 +35,6 @@ end
 
 All the original features from the `has_many` association are available, preloading inclusive. You can check the methods on the [Associations Docs](https://api.rubyonrails.org/classes/ActiveRecord/Associations/ClassMethods.html) from Rails.
 
-**One important notice** is that polymorphic is not allowed for array-like associations, because the tuples can be guaranteed every time.
+**One important notice** is that polymorphic is not allowed for array-like associations, because the tuples can't be guaranteed every time.
 
 There's no extra or additional provided method, only some for metaprogramming if necessary.
