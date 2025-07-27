@@ -17,7 +17,8 @@ gem 'torque-postgresql', '~> 2.0'   # For Rails >= 6.0 < 6.1
 gem 'torque-postgresql', '~> 2.0.4' # For Rails >= 6.1
 gem 'torque-postgresql', '~> 3.0'   # For Rails >= 7.0 < 7.1
 gem 'torque-postgresql', '~> 3.3'   # For Rails >= 7.1 < 7.2
-gem 'torque-postgresql', '~> 3.4'   # For Rails >= 7.2
+gem 'torque-postgresql', '~> 3.4'   # For Rails >= 7.2 < 8.0
+gem 'torque-postgresql', '~> 4.0'   # For Rails >= 8.0
 ```
 
 Also, run:
@@ -26,19 +27,18 @@ Also, run:
 $ bundle
 ```
 
-Or for non-Gemfile related usage, simply:
+Or, for non-Gemfile related usage, simply:
 
 ```
-$ gem install torque-postgresql
+gem install torque-postgresql
 ```
 
 # Usage
-
 These are the currently available features:
 
 * [Configuring](https://github.com/crashtech/torque-postgresql/wiki/Configuring)
 
-## Datatypes
+## Data types
 
 * [Box](https://github.com/crashtech/torque-postgresql/wiki/Box)
 * [Circle](https://github.com/crashtech/torque-postgresql/wiki/Circle)
@@ -60,10 +60,12 @@ These are the currently available features:
 * [Inherited Tables](https://github.com/crashtech/torque-postgresql/wiki/Inherited-Tables)
 * [Insert All](https://github.com/crashtech/torque-postgresql/wiki/Insert-All)
 * [Multiple Schemas](https://github.com/crashtech/torque-postgresql/wiki/Multiple-Schemas)
+* Predicate Builder (DOCS Pending)
+* Full-Text Search (DOCS Pending)
 
 # How to Contribute
 
-To start, fork the project, and create a `.env` file following this example:
+To start, simply fork the project, create a `.env` file following this example:
 
 ```
 DATABASE_URL="postgres://USER:PASSWORD@localhost/DATABASE"
@@ -75,3 +77,7 @@ $ bundle install
 $ bundle exec rake spec
 ```
 Finally, fix and send a pull request.
+
+## License
+
+Copyright © 2017- Carlos Silva. See [The MIT License](MIT-LICENSE) for further details.
