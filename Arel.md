@@ -1,6 +1,6 @@
 Additional Arel features. Other features of this gem do not require these to be available or configured in any way. They are indeed used internally, but without the external exposure. Feel free to change, configure, and use them as desired.
 
-### Arel Function Nodebuilder
+### Arel Function Node builder
 
 The `Arel::Nodes::NamedFunction.new` is not very developer-friendly, and there are a few things that are sometimes harder to do with it. Because of that, the gem has the [`Torque::PostgreSQL::Function`](https://github.com/crashtech/torque-postgresql/blob/master/lib/torque/postgresql/function.rb) helper to shortcut and facilitate such node building.
 
