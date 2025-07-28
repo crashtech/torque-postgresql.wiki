@@ -6,6 +6,8 @@ Torque::PostgreSQL.configure do |c|
 end
 ```
 
+Most features can now be enabled and disabled. For the most part, disabling will load fewer classes and changes into your application. If you decide not to use some of the available features, please disable them in your application, as most are enabled by default.
+
 ## <a name="general"></a>General configurations
 
 These are the keys available to configure general features:
