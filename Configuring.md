@@ -79,7 +79,7 @@ Default value: `false`
 <a name="enum.namespace"></a>`enum.namespace` Specify the namespace of each enum-type of value, such as `::Enum::Roles`.  
 Default value: `::Enum`
 
-<a name="enum.i18n_scopes"></a>`enum.i18n_scopes` Specify the scopes for I18n translations.
+<a name="enum.i18n_scopes"></a>`enum.i18n_scopes` Specify the scopes for I18n translations.  
 Default value:
 ```
 [ 'activerecord.attributes.%{model}.%{attr}.%{value}',
@@ -94,7 +94,7 @@ Default value: `# Same list as before but without items that have ${attr} or %{m
 
 ## <a name="geometry"></a>Geometry configurations
 
-These are the keys available to configure geometries features:
+These are the keys available to configure geometry features:
 
 <a name="geometry.enabled"></a>`geometry.enabled` Enables geometry handler by this gem, not Rails's implementation.  
 Default value: `true`
@@ -124,7 +124,7 @@ Default value: `true`
 <a name="inheritance.record_class_column_name"></a>`inheritance.record_class_column_name` Determines the name of the column used to collect the table of each record. When the table has inheritance tables, this column will return the name of the table that actually holds the record.  
 Default value: `:_record_class`
 
-<a name="inheritance.auto_cast_column_name"></a>`inheritance.auto_cast_column_name` Determines the name of the column used when identifying that the loaded records should be casted to its correctly model. This will be TRUE for the records mentioned on `cast_records`.  
+<a name="inheritance.auto_cast_column_name"></a>`inheritance.auto_cast_column_name` Determines the name of the column used when identifying that the loaded records should be cast to their correct model. This will be TRUE for the records mentioned on `cast_records`.  
 Default value: `:_auto_cast`
 
 ## <a name="period"></a>Period configurations
@@ -140,7 +140,7 @@ Default value: `:period_for`
 <a name="period.auto_threshold"></a>`period.auto_threshold` The default name for a threshold attribute, which will automatically enable threshold features.  
 Default value: `:threshold`
 
-<a name="period.method_names"></a>`period.method_names` Define the list of methods that will be created by default while setting up a new period field. Note that `%s` will be replaced by the name of the filter.
+<a name="period.method_names"></a>`period.method_names` Define the list of methods that will be created by default while setting up a new period field. Note that `%s` will be replaced by the name of the filter.  
 Default value:
 ```
 { current_on:            '%s_on',
@@ -178,7 +178,7 @@ Default value:
   real_finish:           '%s_real_finish',              }
 ```
 
-<a name="period.direct_method_names"></a>`period.direct_method_names` If the period is marked as direct access, without the field name, then these method names will replace the default ones.
+<a name="period.direct_method_names"></a>`period.direct_method_names` If the period is marked as direct access, without the field name, then these method names will replace the default ones.  
 Default value:
 ```
 { current_on:          'happening_in',
@@ -211,7 +211,7 @@ These are the keys available to configure Arel features:
 <a name="arel.expose_function_helper_on"></a>`arel.expose_function_helper_on` When provided, the initializer will expose the Arel function helper (FN) on the given module. Recommended `'PG::Fn'`.  
 Default value: `nil`
 
-<a name="arel.infix_operators"></a>`arel.infix_operators` List of Arel INFIX operators that will be made available for using as methods on Arel::Nodes::Node and Arel::Attribute. The pairs are `method_name` and `operator`.
+<a name="arel.infix_operators"></a>`arel.infix_operators` List of Arel INFIX operators that will be made available for using as methods on Arel::Nodes::Node and Arel::Attribute. The pairs are `method_name` and `operator`.  
 Default value:
 ```
 { 'contained_by'        => '<@',
