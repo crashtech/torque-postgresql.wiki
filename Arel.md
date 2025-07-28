@@ -8,7 +8,7 @@ You can make this helper available anywhere by just setting the [`arel.expose_fu
 
 #### Bind value
 
-When building arel notes that do include raw values, it is more accurate to provide such values via binds. They work better with prepared statements and queries can have improved caching. However, it's not really easy to build them, so these methods facilitates that:
+When building arel notes that do include raw values, it is more accurate to provide such values via binds. They work better with prepared statements and queries can have improved caching. However, it's not really easy to build them, so these methods facilitate that:
 
 ```ruby
 PG::FN.bind(:title, 'Example', ActiveRecord::Type::String.new)    # It returns a bind param for your query
@@ -18,7 +18,7 @@ PG::FN.bind_with(Video.arel_table['title'], 'Example')            # It pulls the
 
 #### Infix operation
 
-This is a shortcut for the `::Arel::Nodes::InfixOperation`, which is vastly used in the gem, so it needed to be easily accessible.
+This is a shortcut for the `Arel::Nodes::InfixOperation`, which is widely used in the gem, so it needed to be easily accessible.
 
 ```ruby
                                                                                   # The operator is not checked!
@@ -40,7 +40,7 @@ PG::FN.concat(Video.arel_table['title'], Video.arel_table['subtitle'], Video.are
 You can call any function on this helper that it will turn it into a `Arel::Nodes::NamedFunction` with the giver arguments.
 
 ```ruby
-                                                                            # The existance of the function is not checked!
+                                                                            # The existence of the function is not checked!
 PG::FN.lower(Video.arel_table['title'])                                     # Produces LOWER("videos"."title")
 PG::FN.coalesce(Video.arel_table['title'], Video.arel_table['subtitle'])    # Produces COALESCE("videos"."title", "videos"."subtitle")
 PG::FN.something_else(Video.arel_table['title'])                            # Produces SOMETHING_ELSE("videos"."title")
@@ -50,7 +50,7 @@ PG::FN.something_else(Video.arel_table['title'])                            # Pr
 
 PostgreSQL allows a bunch of custom operators while working with [Arrays](https://www.postgresql.org/docs/9.6/functions-array.html), [Ranges](https://www.postgresql.org/docs/9.6/functions-range.html), and [Hashes](https://www.postgresql.org/docs/9.6/hstore.html).
 
-Now with the [`arel.infix_operators`](https://github.com/crashtech/torque-postgresql/wiki/Configuring#arel.infix_operators) config, you can setup all the ones that are used and take advantage of the method being available on any `Arel::Nodes::Node` and `Arel::Attributes::Attribute`. These are the ones configured by default (method => operator):
+Now with the [`arel.infix_operators`](https://github.com/crashtech/torque-postgresql/wiki/Configuring#arel.infix_operators) config, you can set up all the ones that are used and take advantage of the method being available on any `Arel::Nodes::Node` and `Arel::Attributes::Attribute`. These are the ones configured by default (method => operator):
 
 ```
 .contained_by        => <@
@@ -66,9 +66,9 @@ Now with the [`arel.infix_operators`](https://github.com/crashtech/torque-postgr
 
 ### Cast values
 
-One of the things that allowed array associations and the period operations is being able to cast things from one type to another right on Arel. This means that time columns can be casted into dates and have all the capabilities of a normal Arel node. Rails `8.0.2` introduces the same method with a small difference, so now there are 2 methods available: `.cast` and `.pg_cast`.
+One of the things that allowed array associations and period operations is the ability to cast things from one type to another directly on Arel. This means that time columns can be casted into dates and have all the capabilities of a normal Arel node. Rails `8.0.2` introduces the same method with a small difference, so now there are two methods available: `.cast` and `.pg_cast`.
 
-If you are used to Arel, to cast something it's pretty simple:
+If you are used to Arel, to cast something, it's pretty simple:
 ```ruby
 Event.arel_table[:created_at].cast(:date)
 ```
