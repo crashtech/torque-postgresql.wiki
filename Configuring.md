@@ -240,6 +240,9 @@ Default value: `:torque_search_for`
 <a name="full_text_search.default_language"></a>`full_text_search.default_language` Defines the default language when generating search vector columns.  
 Default value: `'english'`
 
+<a name="full_text_search.default_mode"></a>`full_text_search.default_mode` Defines the default mode to be used when generating full text search queries. It can be one of the following: `:default` for `TO_TSQUERY`, `:phrase` for `PHRASETO_TSQUERY`, `:plain` for `PLAINTO_TSQUERY`, or `:web` for `WEBSEARCH_TO_TSQUERY`.  
+Default value: `:phrase`
+
 <a name="full_text_search.default_index_type"></a>`full_text_search.default_index_type` Defines the default index type to be used when creating a search vector. It still requires that the column requests an index.  
 Default value: `true`
 
