@@ -4,7 +4,7 @@ This is one great feature from PostgreSQL, the ability to have a table with the 
 
 This will allow you to work with inherited models, as they are separated tables but share methods, scopes, validations, and all other features from the super models.
 
-**CAUTION** PostgreSQL has some [**caveats**](https://www.postgresql.org/docs/9.1/static/ddl-inherit.html#DDL-INHERIT-CAVEATS) while using this resource. They will be addressed in later versions of this GEM.
+**CAUTION** PostgreSQL has some [**caveats**](https://www.postgresql.org/docs/9.1/static/ddl-inherit.html#DDL-INHERIT-CAVEATS) while using this resource. They will be addressed in later versions of this gem.
 
 # How it works
 
