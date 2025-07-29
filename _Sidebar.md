@@ -19,3 +19,4 @@
 * [Inherited Tables](https://github.com/crashtech/torque-postgresql/wiki/Inherited-Tables)
 * [Insert All](https://github.com/crashtech/torque-postgresql/wiki/Insert-All)
 * [Multiple Schemas](https://github.com/crashtech/torque-postgresql/wiki/Multiple-Schemas)
+* [Predicate Builder](https://github.com/crashtech/torque-postgresql/wiki/Predicate-Builder)
