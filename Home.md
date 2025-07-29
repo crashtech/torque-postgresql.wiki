@@ -61,7 +61,7 @@ These are the currently available features:
 * [Insert All](https://github.com/crashtech/torque-postgresql/wiki/Insert-All)
 * [Multiple Schemas](https://github.com/crashtech/torque-postgresql/wiki/Multiple-Schemas)
 * [Predicate Builder](https://github.com/crashtech/torque-postgresql/wiki/Predicate-Builder)
-* Full-Text Search (DOCS Pending)
+* [Full‐Text Search](https://github.com/crashtech/torque-postgresql/wiki/Full‐Text-Search)
 
 # How to Contribute
 
