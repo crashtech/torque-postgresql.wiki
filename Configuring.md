@@ -15,6 +15,12 @@ These are the keys available to configure general features:
 <a name="eager_load"></a>`eager_load` Set if any information that requires querying, searching, or collecting information should be eager loaded. This automatically changes when rails' same configuration is set to true.  
 Default value: `false`
 
+<a name="join_series"></a>`join_series` Toggle support for joining any query/association with a generated series.  
+Default value: `true`
+
+<a name="buckets"></a>`buckets` Toggle support for querying and calculating histogram buckets.  
+Default value: `true`
+
 <a name="irregular_models"></a>`irregular_models` Set a list of irregular model names when associated with table names. It uses the `'table_name' => 'ModelName'` format. This is widely used for inheritance because record types need to be associated with a model class.  
 Default value: `{}`
 
@@ -26,7 +32,7 @@ These are the keys available to configure associations features:
 Default value: `false`
 
 <!--
-<a name="associations.belongs_to_many_required_by_default"></a>`associations.optimize_for_binds` Define if `belongs_to_many` and `has_many array: true` will use `ANY($1)` when possible to reduce the number of binds (and the number of necessary prepared statements).  
+<a name="associations.optimize_for_binds"></a>`associations.optimize_for_binds` Define if `belongs_to_many` and `has_many array: true` will use `ANY($1)` when possible to reduce the number of binds (and the number of necessary prepared statements).  
 Default value: `false`
 -->
 
@@ -83,7 +89,7 @@ Default value: `::Enum`
 
 <a name="enum.i18n_scopes"></a>`enum.i18n_scopes` Specify the scopes for I18n translations.  
 Default value:
-```
+```ruby
 [ 'activerecord.attributes.%{model}.%{attr}.%{value}',
   'activerecord.attributes.%{attr}.%{value}',
   'activerecord.enums.%{type}.%{value}',
@@ -144,7 +150,7 @@ Default value: `:threshold`
 
 <a name="period.method_names"></a>`period.method_names` Define the list of methods that will be created by default while setting up a new period field. Note that `%s` will be replaced by the name of the filter.  
 Default value:
-```
+```ruby
 { current_on:            '%s_on',
   current:               'current_%s',
   not_current:           'not_current_%s',
@@ -171,8 +177,8 @@ Default value:
   real_containing_date:  '%s_real_containing_date',
   real_overlapping_date: '%s_real_overlapping_date',
 
-  current?:              'current_%s?,
-  current_on?:           'current_%s_on?,
+  current?:              'current_%s?',
+  current_on?:           'current_%s_on?',
   start:                 '%s_start',
   finish:                '%s_finish',
   real:                  'real_%s',
@@ -182,7 +188,7 @@ Default value:
 
 <a name="period.direct_method_names"></a>`period.direct_method_names` If the period is marked as direct access, without the field name, then these method names will replace the default ones.  
 Default value:
-```
+```ruby
 { current_on:          'happening_in',
   containing:          'during',
   not_containing:      'not_during',
@@ -215,7 +221,7 @@ Default value: `nil`
 
 <a name="arel.infix_operators"></a>`arel.infix_operators` List of Arel INFIX operators that will be made available for using as methods on Arel::Nodes::Node and Arel::Attribute. The pairs are `method_name` and `operator`.  
 Default value:
-```
+```ruby
 { 'contained_by'        => '<@',
   'has_key'             => '?',
   'has_all_keys'        => '?&',
@@ -244,7 +250,7 @@ Default value: `'english'`
 Default value: `:phrase`
 
 <a name="full_text_search.default_index_type"></a>`full_text_search.default_index_type` Defines the default index type to be used when creating a search vector. It still requires that the column requests an index.  
-Default value: `true`
+Default value: `:gin`
 
 ## <a name="predicate_builder"></a>Predicate builder configurations
 
@@ -261,3 +267,16 @@ Default value: `0.02`
 
 <a name="predicate_builder.lazy_limit"></a>`predicate_builder.lazy_limit` Since lazy array is uncommon, it is better to limit the number of entries we try to pull so we don't cause a timeout or a long wait iteration.  
 Default value: `2_000`
+
+## <a name="versioned_commands"></a>Versioned commands configurations
+
+These are the keys available to configure Versioned Commands features:
+
+<a name="versioned_commands.enabled"></a>`versioned_commands.enabled` This is a feature that developers must explicitly opt-in. It is designed in a way that prevents a large impact on Rails' original migrations behavior. But, it is still a feature that everyone may not need, and some may complain about the additional schema table, which also uses inheritance.  
+Default value: `false`
+
+<a name="versioned_commands.types"></a>`versioned_commands.types` Define the list of commands that are going to be versioned by this method.  
+Default value: `%i[function type view]`
+
+<a name="versioned_commands.table_name"></a>`versioned_commands.table_name` The name of the table that will inherit from +schema_migrations+ and store the list of versioned commands that have been executed.  
+Default value: `'schema_versioned_commands'`
