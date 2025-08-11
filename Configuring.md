@@ -259,7 +259,7 @@ These are the keys available to configure Predicate Builder features:
 <a name="predicate_builder.enabled"></a>`predicate_builder.enabled` List of handlers that are enabled by default. Possible values are: `regexp`, `arel_attribute`, `enumerator_lazy`.  
 Default value: `%i[regexp arel_attribute enumerator_lazy]`
 
-<a name="predicate_builder.handle_array_attributes"></a>`predicate_builder.handle_array_attributes` When active, values provided to array attributes will be handled more friendly. It will use the +ANY+ operator on an equality check and overlaps when the given value is an array.  
+<a name="predicate_builder.handle_array_attributes"></a>`predicate_builder.handle_array_attributes` When active, values provided to array attributes will be handled more friendly. It will use the `ANY` operator on an equality check and overlaps when the given value is an array.  
 Default value: `false`
 
 <a name="predicate_builder.lazy_timeout"></a>`predicate_builder.lazy_timeout`  Make sure that the predicate builder will not spend more than 20ms trying to produce the underlying array.  
@@ -278,5 +278,5 @@ Default value: `false`
 <a name="versioned_commands.types"></a>`versioned_commands.types` Define the list of commands that are going to be versioned by this method.  
 Default value: `%i[function type view]`
 
-<a name="versioned_commands.table_name"></a>`versioned_commands.table_name` The name of the table that will inherit from +schema_migrations+ and store the list of versioned commands that have been executed.  
+<a name="versioned_commands.table_name"></a>`versioned_commands.table_name` The name of the table that will inherit from `schema_migrations` and store the list of versioned commands that have been executed.  
 Default value: `'schema_versioned_commands'`
