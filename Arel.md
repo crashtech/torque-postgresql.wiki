@@ -11,9 +11,19 @@ You can make this helper available anywhere by just setting the [`arel.expose_fu
 When building arel notes that do include raw values, it is more accurate to provide such values via binds. They work better with prepared statements and queries can have improved caching. However, it's not really easy to build them, so these methods facilitate that:
 
 ```ruby
-PG::FN.bind(:title, 'Example', ActiveRecord::Type::String.new)    # It returns a bind param for your query
-PG::FN.bind_for(Video, :title, 'Example')                         # It pulls the type from the active model
-PG::FN.bind_with(Video.arel_table['title'], 'Example')            # It pulls the type from the type caster of the arel attribute
+PG::Fn.bind(:title, 'Example', ActiveRecord::Type::String.new)    # It returns a bind param for your query
+PG::Fn.bind_for(Video, :title, 'Example')                         # It pulls the type from the active model
+PG::Fn.bind_with(Video.arel_table['title'], 'Example')            # It pulls the type from the type caster of the arel attribute
+```
+
+##### Bind type
+
+The `bind_type` helper is mostly used for binding values that are not directly associated with columns. Most commonly used when given arguments to functions. It will use the `type` given as the second argument (Symbols will be translated into a proper `ActiveModel::Type`) or translate the Ruby class into the proper `ActiveModel` type.
+
+```ruby
+PG::Fn.bind_type(123)                    # Creates a ActiveModel::Type::Integer bind param
+PG::Fn.bind_type(123, :string)           # Creates a ActiveModel::Type::String bind param
+PG::Fn.bind_type(123, cast: :numeric)    # Writes the query casting the bind param, as in `$1::numeric`
 ```
 
 #### Infix operation
@@ -22,7 +32,7 @@ This is a shortcut for the `Arel::Nodes::InfixOperation`, which is widely used i
 
 ```ruby
                                                                                   # The operator is not checked!
-PG::FN.infix('@!', Video.arel_table['title'], Video.arel_table['description'])    # Produces "videos"."title" @! "videos"."description"
+PG::Fn.infix('@!', Video.arel_table['title'], Video.arel_table['description'])    # Produces "videos"."title" @! "videos"."description"
 ```
 
 #### Concat
@@ -30,20 +40,29 @@ PG::FN.infix('@!', Video.arel_table['title'], Video.arel_table['description'])  
 A shortcut to build a proper chain of concatenation (` || `) nodes.
 
 ```ruby
-PG::FN.concat(Video.arel_table['title'])                                                                   # Produces "videos"."title"
-PG::FN.concat(Video.arel_table['title'], Video.arel_table['subtitle'])                                     # Produces "videos"."title" || "videos"."subtitle"
-PG::FN.concat(Video.arel_table['title'], Video.arel_table['subtitle'], Video.arel_table['description'])    # Produces "videos"."title" || "videos"."subtitle" || "videos"."description"
+PG::Fn.concat(Video.arel_table['title'])                                                                   # Produces "videos"."title"
+PG::Fn.concat(Video.arel_table['title'], Video.arel_table['subtitle'])                                     # Produces "videos"."title" || "videos"."subtitle"
+PG::Fn.concat(Video.arel_table['title'], Video.arel_table['subtitle'], Video.arel_table['description'])    # Produces "videos"."title" || "videos"."subtitle" || "videos"."description"
+```
+
+#### Group By
+
+A helper that allows calling `.group` on a query, giving an `Arel` node, which will cause calculation queries (like `.count`) to be performed correctly.
+
+```ruby
+# SELECT COUNT(*) AS "count_all", "users"."deleted_at" IS NULL AS "deleted" FROM "users" GROUP BY "deleted"
+User.group(PG::Fn.group_by(User.arel_table['deleted_at'].eq(nil), 'deleted')).count
 ```
 
 #### Method missing
 
-You can call any function on this helper that it will turn it into a `Arel::Nodes::NamedFunction` with the giver arguments.
+You can call any function on this helper that it will turn it into a `Arel::Nodes::NamedFunction` with the given arguments.
 
 ```ruby
                                                                             # The existence of the function is not checked!
-PG::FN.lower(Video.arel_table['title'])                                     # Produces LOWER("videos"."title")
-PG::FN.coalesce(Video.arel_table['title'], Video.arel_table['subtitle'])    # Produces COALESCE("videos"."title", "videos"."subtitle")
-PG::FN.something_else(Video.arel_table['title'])                            # Produces SOMETHING_ELSE("videos"."title")
+PG::Fn.lower(Video.arel_table['title'])                                     # Produces LOWER("videos"."title")
+PG::Fn.coalesce(Video.arel_table['title'], Video.arel_table['subtitle'])    # Produces COALESCE("videos"."title", "videos"."subtitle")
+PG::Fn.something_else(Video.arel_table['title'])                            # Produces SOMETHING_ELSE("videos"."title")
 ```
 
 ### Inflix operators
