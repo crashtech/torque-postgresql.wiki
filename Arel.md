@@ -4,7 +4,7 @@ Additional Arel features. Other features of this gem do not require these to be 
 
 The `Arel::Nodes::NamedFunction.new` is not very developer-friendly, and there are a few things that are sometimes harder to do with it. Because of that, the gem has the [`Torque::PostgreSQL::Function`](https://github.com/crashtech/torque-postgresql/blob/master/lib/torque/postgresql/function.rb) helper to shortcut and facilitate such node building.
 
-You can make this helper available anywhere by just setting the [`arel.expose_function_helper_on`](https://github.com/crashtech/torque-postgresql/wiki/Configuring#arel.expose_function_helper_on) config. For example, setting to `'PG::FN'`, will make the following features exposed in it:
+You can make this helper available anywhere by just setting the [`arel.expose_function_helper_on`](https://github.com/crashtech/torque-postgresql/wiki/Configuring#arel.expose_function_helper_on) config. For example, setting to `'PG::Fn'`, will make the following features exposed in it:
 
 #### Bind value
 
