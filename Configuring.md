@@ -219,7 +219,7 @@ These are the keys available to configure Arel features:
 <a name="arel.expose_function_helper_on"></a>`arel.expose_function_helper_on` When provided, the initializer will expose the Arel function helper (FN) on the given module. Recommended `'PG::Fn'`.  
 Default value: `nil`
 
-<a name="arel.infix_operators"></a>`arel.infix_operators` List of Arel INFIX operators that will be made available for using as methods on Arel::Nodes::Node and Arel::Attribute. The pairs are `method_name` and `operator`.  
+<a name="arel.infix_operators"></a>`arel.infix_operators` List of Arel INFIX operators that will be made available for using as methods on `Arel::Nodes::Node` and `Arel::Attribute`. The pairs are `method_name` and `operator`.  
 Default value:
 ```ruby
 { 'contained_by'        => '<@',
