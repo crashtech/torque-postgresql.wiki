@@ -19,6 +19,7 @@ The range can be of any type, including dates and times. Here is a list of all o
 - `as:` The name of the generated values;
 - `step:` The step of the series generation. When using with dates and times, a duration (like `1.day`) must be provided;
 - `mode:` The type of the join to use. Valid values are: `:inner` for `INNER JOIN`, `:left` for `LEFT OUTER JOIN`, `:right` for `RIGHT OUTER JOIN`, and `:full` for `FULL OUTER JOIN`;
+- `cast:` A conditional casting for both sides (helpful when using against `created_at` columns matching against dates).
 - `time_zone:` A time zone value or attribute. This extra parameter only works with [PostgreSQL >= 16.0](https://www.postgresql.org/docs/16/functions-srf.html).
 - `{ |series, table| }` When provided with a block, you can customize exactly how the `ON` clause will be handled.
 
@@ -36,5 +37,22 @@ SELECT COUNT(*) AS "count_all", series AS "series"
 FROM "users"
          INNER JOIN GENERATE_SERIES('2025-01-01 00:00:00'::timestamp, '2025-01-31 00:00:00'::timestamp, 'P1D'::interval) AS series
                     ON "series"::date = "users"."created_at"::date
+GROUP BY series;
+```
+
+> Simplified example from `v4.0.1`, which will produce a more expected result/report
+
+```ruby
+range = Date.new(2025, 1, 1)..Date.new(2025, 1, 31)
+result = User.join_series(range, with: :created_at, step: 1.day, cast: :date, join: :right).group('series').count(:id)
+# result => { 2025-01-01 00:00:00 UTC => 0, ... }
+```
+
+```sql
+SELECT COUNT("users"."id") AS "count_id", series AS "series"
+FROM "users"
+         RIGHT OUTER JOIN GENERATE_SERIES('2025-01-01 00:00:00'::timestamp, '2025-01-31 00:00:00'::timestamp,
+                                          'P1D'::interval) AS series
+                          ON "series"::date = "users"."created_at"::date
 GROUP BY series;
 ```
