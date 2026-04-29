@@ -27,7 +27,7 @@ Now go to the model and simply activate the feature using the `belongs_to_many` 
 
 ```ruby
 # models/project.rb
-class Project< ApplicationRecord
+class Project < ApplicationRecord
   belongs_to_many :employees
 end
 ```
@@ -46,3 +46,17 @@ Most of the options are just like the `has_many` association, but they also incl
 - `foreign_key`: The name of the array column used to store the association IDs locally. Default: `:"#{name.singular}_ids"`
 
 There are no additional or custom features on top of those provided by a normal `has_many` association.
+
+### Combined with [Predicate Builder](https://github.com/crashtech/torque-postgresql/wiki/Predicate-Builder#array)
+
+You can enable enhancements to Rails' `PredicateBuilder` to simplify how you query the association column even further.
+
+```ruby
+# Without it
+Project.where(Project.arel_table['employee_ids'].overlaps([1]))
+# SELECT * FROM projects WHERE projects.employee_ids && '{1}';
+
+# With it
+Project.where(employee_ids: 1)
+# SELECT * FROM projects WHERE 1 = ANY(projects.employee_ids);
+```
