@@ -42,12 +42,15 @@ These are the currently available features:
 
 * [Box](https://github.com/crashtech/torque-postgresql/wiki/Box)
 * [Circle](https://github.com/crashtech/torque-postgresql/wiki/Circle)
+* [Composite](https://github.com/crashtech/torque-postgresql/wiki/Composite)
 * [Date/Time Range](https://github.com/crashtech/torque-postgresql/wiki/Date-Time-Range)
 * [Enum](https://github.com/crashtech/torque-postgresql/wiki/Enum)
 * [EnumSet](https://github.com/crashtech/torque-postgresql/wiki/Enum-Set)
 * [Interval](https://github.com/crashtech/torque-postgresql/wiki/Interval)
 * [Line](https://github.com/crashtech/torque-postgresql/wiki/Line)
+* [LTree](https://github.com/crashtech/torque-postgresql/wiki/LTree)
 * [Segment](https://github.com/crashtech/torque-postgresql/wiki/Segment)
+* [Struct](https://github.com/crashtech/torque-postgresql/wiki/Struct)
 
 ## Querying
 
