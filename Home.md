@@ -62,11 +62,14 @@ These are the currently available features:
 * [Has Many](https://github.com/crashtech/torque-postgresql/wiki/Has-Many)
 * [Inherited Tables](https://github.com/crashtech/torque-postgresql/wiki/Inherited-Tables)
 * [Insert All](https://github.com/crashtech/torque-postgresql/wiki/Insert-All)
-* [Multiple Schemas](https://github.com/crashtech/torque-postgresql/wiki/Multiple-Schemas)
 * [Predicate Builder](https://github.com/crashtech/torque-postgresql/wiki/Predicate-Builder)
 * [Full‐Text Search](https://github.com/crashtech/torque-postgresql/wiki/Full‐Text-Search)
 * [Join Series](https://github.com/crashtech/torque-postgresql/wiki/Join-Series)
 * [Buckets](https://github.com/crashtech/torque-postgresql/wiki/Buckets)
+
+## Experimental
+
+* [Multiple Schemas](https://github.com/crashtech/torque-postgresql/wiki/Multiple-Schemas)
 * [Versioned Commands (Views, Functions, Types)](https://github.com/crashtech/torque-postgresql/wiki/Versioned-Commands)
 
 # How to Contribute
